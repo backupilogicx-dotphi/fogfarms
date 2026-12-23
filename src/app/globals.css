@@ -1,26 +1,268 @@
-@import "tailwindcss";
+/* Custom React & Next.js enhancements preserving original Bootstrap + theme CSS */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  opacity: 1;
+  background-color: #ffffff;
+  color: #173929;
+}
+
+/* WhatsApp Floating Button */
+.float {
+  position: fixed;
+  width: 60px !important;
+  height: 60px !important;
+  bottom: 22px;
+  left: 40px;
+  background-color: #25d366;
+  color: #fff !important;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 30px;
+  box-shadow: 2px 2px 3px #999;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.float:hover {
+  color: #fff !important;
+  background-color: #1ebe5b;
+}
+
+/* Mobile Menu React Drawer */
+.mobile-menu-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #173929;
+}
+
+.mobile-menu-toggle-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.mobile-nav-drawer {
+  background: #173929;
+  padding: 10px 20px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.mobile-nav-drawer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-drawer li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mobile-nav-drawer a,
+.mobile-nav-drawer button.mobile-sub-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 11px 0;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-nav-drawer .mobile-sub-list {
+  padding-left: 16px;
+  padding-bottom: 8px;
+}
+
+.mobile-nav-drawer .mobile-sub-list li {
+  border-bottom: none;
+}
+
+.mobile-nav-drawer .mobile-sub-list a {
+  padding: 7px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Lightbox Overlay */
+.ff-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ff-lightbox-content {
+  position: relative;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+.ff-lightbox-content img {
+  max-width: 100%;
+  max-height: 85vh;
+  border-radius: 8px;
+  object-fit: contain;
+}
+
+.ff-lightbox-close {
+  position: absolute;
+  top: -36px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* Modal backdrop for React BookingModal */
+.ff-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1055;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* Ensure testimonial & hero slides transition smoothly */
+.ff-fade-in {
+  animation: ffFadeIn 0.5s ease-in-out;
+}
+
+@keyframes ffFadeIn {
+  from {
+    opacity: 0.35;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Progress scroll to top */
+#progress {
+  cursor: pointer;
+}
+
+/* Smooth page & AOS entrance animations (never stuck at opacity: 0) */
+.ff-page-enter {
+  animation: ffPageEnter 1.3s ease-out both;
+}
+
+@keyframes ffPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Override aos.css so elements animate smoothly on .aos-animate without ever staying invisible */
+[data-aos] {
+  opacity: 0;
+  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+}
+
+[data-aos="fade-up"] {
+  transform: translateY(24px);
+}
+[data-aos="fade-down"],
+[data-aos="fade-down-left"] {
+  transform: translateY(-20px);
+}
+[data-aos="fade-left"] {
+  transform: translateX(24px);
+}
+[data-aos="fade-right"] {
+  transform: translateX(-24px);
+}
+[data-aos="zoom-in"] {
+  transform: scale(0.94);
+}
+
+[data-aos].aos-animate {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Circle-preloader ripple matching original site (slow, smooth) */
+.circle-preloader {
+  transition: transform 2.4s ease-in-out, opacity 0.8s ease !important;
+}
+
+/* Ensure Hero Section is full height (100vh) with text & CTA buttons centered and fully visible */
+.hikey-hero-area.imgage .hikey-slider-height3 {
+  height: 100vh !important;
+  min-height: 600px !important;
+  padding: 110px 0 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.hikey-hero-area.imgage .hero-content {
+  padding-top: 0 !important;
+  padding-left: 0 !important;
+  margin: 0 auto !important;
+}
+
+.hikey-hero-area.imgage p.hero-desc {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Improve hero background image visibility / reduce heavy dark overlay */
+.hikey-hero-area.imgage .hikey-slider-height3::before {
+  background-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.3) 100%
+  ) !important;
+}
+
+.hikey-hero-area.imgage .hikey-slider-bg4,
+.hikey-hero-area.imgage .hikey-slider-bg5,
+.hikey-hero-area.imgage .hikey-slider-bg6 {
+  opacity: 1 !important;
+}
+
+@media (max-width: 991px) {
+  .hikey-hero-area.imgage {
+    margin-top: 0 !important;
+  }
+
+  .hikey-hero-area.imgage .hikey-slider-height3 {
+    height: calc(100vh - 66px) !important;
+    min-height: 520px !important;
+    padding: 40px 16px !important;
+  }
 }
